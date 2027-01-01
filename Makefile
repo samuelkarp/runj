@@ -36,7 +36,7 @@ bin/integ-inside: $(SOURCES) go.mod go.sum
 
 .PHONY: integ-test
 integ-test: bin/integration bin/integ-inside
-	sudo bin/integration -test.v
+	sudo bin/integration -test.v $(INTEG_TEST_FLAGS)
 
 NOTICE: go.mod go.sum
 	go-licenses report --template hack/notice.tpl ./... > NOTICE

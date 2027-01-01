@@ -216,23 +216,23 @@ func TestLocalhostHTTPHello(t *testing.T) {
 	fmt.Println(string(body))
 }
 
-func TestVnetConfigAndPing(t *testing.T) {
+func TestVnetConnectivity(t *testing.T) {
 	var (
 		iface   = os.Getenv("TEST_INTERFACE")
 		ip      = os.Getenv("TEST_IP")
 		mask    = os.Getenv("TEST_MASK")
 		gateway = os.Getenv("TEST_GATEWAY")
-		pingIP  = os.Getenv("TEST_PING_IP")
+		addr    = os.Getenv("TEST_TCP_ADDR")
 	)
 	out, err := exec.Command("/sbin/ifconfig", iface, "inet", ip+"/"+mask).CombinedOutput()
 	t.Logf("ifconfig %s inet %s/%s: %s", iface, ip, mask, string(out))
 	assert.NoError(t, err)
 
 	out, err = exec.Command("/sbin/route", "-4", "add", "default", gateway).CombinedOutput()
-	t.Logf("route -4 add default %s: %s", ip, string(out))
+	t.Logf("route -4 add default %s: %s", gateway, string(out))
 	assert.NoError(t, err)
 
-	out, err = exec.Command("/sbin/ping", "-c2", pingIP).CombinedOutput()
-	t.Logf("ping -c2 %s: %s", pingIP, string(out))
-	assert.NoError(t, err)
+	conn, err := net.DialTimeout("tcp4", addr, 5*time.Second)
+	require.NoError(t, err, "connect to %s", addr)
+	conn.Close()
 }

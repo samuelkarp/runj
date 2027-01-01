@@ -5,6 +5,7 @@ package integration
 
 import (
 	"context"
+	"flag"
 	"fmt"
 	"net"
 	"net/http"
@@ -101,6 +102,8 @@ func TestJailIP6(t *testing.T) {
 	}
 }
 
+var natTarget = flag.String("nat-target", "download.freebsd.org:443", "TCP address outside the FreeBSD host for the VNet NAT test")
+
 func TestVNetBridge(t *testing.T) {
 	// TODO: IPAM
 	bridgeAddr := "172.31.255.1"
@@ -110,26 +113,36 @@ func TestVNetBridge(t *testing.T) {
 	tests := []struct {
 		name    string
 		setupPF bool
-		pingIP  string
 	}{
-		{"no-nat", false, bridgeAddr},
-		{"nat", true, "8.8.8.8"},
+		{"no-nat", false},
+		{"nat", true},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
+			_, epairB := setupEpairBridge(t, bridgeAddr, mask)
+			var target net.Addr
 			if tc.setupPF {
 				setupPFNAT(t, jailAddr)
+				// The jail's root filesystem has no resolver configuration.
+				addr, err := net.ResolveTCPAddr("tcp4", *natTarget)
+				require.NoError(t, err)
+				target = addr
+			} else {
+				listener, err := net.Listen("tcp4", net.JoinHostPort(bridgeAddr, "0"))
+				require.NoError(t, err)
+				defer listener.Close()
+				target = listener.Addr()
 			}
-			_, epairB := setupEpairBridge(t, bridgeAddr, mask)
+
 			spec := setupFullExitingJail(t)
 			spec.Process = &runtimespec.Process{
-				Args: []string{"/integ-inside", "-test.run", "TestVnetConfigAndPing", "-test.v"},
+				Args: []string{"/integ-inside", "-test.run", "TestVnetConnectivity", "-test.v"},
 				Env: []string{
 					"TEST_INTERFACE=" + epairB,
 					"TEST_IP=" + jailAddr,
 					"TEST_MASK=" + mask,
 					"TEST_GATEWAY=" + bridgeAddr,
-					"TEST_PING_IP=" + tc.pingIP,
+					"TEST_TCP_ADDR=" + target.String(),
 				},
 			}
 			spec.FreeBSD = &runtimespec.FreeBSD{
@@ -143,7 +156,6 @@ func TestVNetBridge(t *testing.T) {
 			assert.NoError(t, err)
 			assertJailPass(t, stdout, stderr)
 			t.Log("STDOUT:", string(stdout))
-
 		})
 	}
 }

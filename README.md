@@ -212,8 +212,9 @@ The following targets are available:
 * `test` - Run all unit tests.
 * `integ-test` - Run integration tests.  Note that this target must be run as
   root as it creates jails, creates and configures network interfaces, and
-  manipulates `pf` rules.  It also expects working Internet access to reach
-  `8.8.8.8` for verification of a working network.
+  manipulates `pf` rules.  The VNet NAT test connects to `download.freebsd.org:443`
+  over TCP.  To use another listener outside the FreeBSD host, run
+  `make integ-test INTEG_TEST_FLAGS=-nat-target=host:port`.
 * `clean` - Remove built artifacts.
 
 runj normally expects to be built from a `git` checkout so that appropriate
