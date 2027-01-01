@@ -26,7 +26,8 @@ trap cleanup EXIT
 [ "$(id -u)" -eq 0 ] || fail "must run as root"
 
 if ! ctr version >/dev/null 2>&1; then
-	service containerd onestart || fail "could not start containerd"
+	# The daemon would otherwise keep the SSH session open after the test exits.
+	service containerd onestart </dev/null >/dev/null 2>&1 || fail "could not start containerd"
 	for _ in 1 2 3 4 5 6 7 8 9 10; do
 		ctr version >/dev/null 2>&1 && break
 		sleep 1
