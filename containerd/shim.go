@@ -46,6 +46,12 @@ import (
 // task API.  The publisher and shutdown service are supplied by the shim
 // plugin init context.
 func NewTaskService(ctx context.Context, publisher shim.Publisher, sd shutdown.Service) (taskAPI.TTRPCTaskService, error) {
+	// Register the shim as a reaper so it receives exit events for orphaned
+	// descendant processes and can wait on their results.
+	if err := SetReaper(); err != nil {
+		return nil, fmt.Errorf("acquire process reaper status: %w", err)
+	}
+
 	s := &service{
 		context:  ctx,
 		shutdown: sd,
@@ -62,9 +68,6 @@ func NewTaskService(ctx context.Context, publisher shim.Publisher, sd shutdown.S
 		s.shimAddress = address
 	}
 
-	// register the shim as a reaper so that it receives exit events for all (orphaned) descendent processes and can
-	// wait on their results
-	SetupReaperSignals(ctx, log.G(ctx))
 	go s.processExits()
 	go s.forward(ctx, publisher)
 
