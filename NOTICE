@@ -13,8 +13,7 @@ determine the libraries included.  This file is also kept up to date.
 ## github.com/VividCortex/ewma
 
 * Name: github.com/VividCortex/ewma
-* Version: v1.2.0
-* License: [MIT](https://github.com/VividCortex/ewma/blob/v1.2.0/LICENSE)
+* License: MIT
 
 ```
 The MIT License
@@ -45,8 +44,7 @@ THE SOFTWARE.
 ## github.com/cheggaaa/pb/v3
 
 * Name: github.com/cheggaaa/pb/v3
-* Version: v3.1.7
-* License: [BSD-3-Clause](https://github.com/cheggaaa/pb/blob/v3.1.7/v3/LICENSE)
+* License: BSD-3-Clause
 
 ```
 Copyright (c) 2012-2024, Sergey Cherepanov
@@ -68,8 +66,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ## github.com/containerd/console
 
 * Name: github.com/containerd/console
-* Version: v1.0.5
-* License: [Apache-2.0](https://github.com/containerd/console/blob/v1.0.5/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -270,8 +267,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ## github.com/containerd/containerd/api
 
 * Name: github.com/containerd/containerd/api
-* Version: v1.10.0
-* License: [Apache-2.0](https://github.com/containerd/containerd/blob/api/v1.10.0/api/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -472,8 +468,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ## github.com/containerd/containerd/v2
 
 * Name: github.com/containerd/containerd/v2
-* Version: v2.2.5
-* License: [Apache-2.0](https://github.com/containerd/containerd/blob/v2.2.5/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -674,8 +669,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ## github.com/containerd/continuity
 
 * Name: github.com/containerd/continuity
-* Version: v0.4.5
-* License: [Apache-2.0](https://github.com/containerd/continuity/blob/v0.4.5/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -876,8 +870,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ## github.com/containerd/errdefs
 
 * Name: github.com/containerd/errdefs
-* Version: v1.0.0
-* License: [Apache-2.0](https://github.com/containerd/errdefs/blob/v1.0.0/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -1078,8 +1071,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ## github.com/containerd/errdefs/pkg
 
 * Name: github.com/containerd/errdefs/pkg
-* Version: v0.3.0
-* License: [Apache-2.0](https://github.com/containerd/errdefs/blob/pkg/v0.3.0/pkg/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -1280,8 +1272,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ## github.com/containerd/fifo
 
 * Name: github.com/containerd/fifo
-* Version: v1.1.0
-* License: [Apache-2.0](https://github.com/containerd/fifo/blob/v1.1.0/LICENSE)
+* License: Apache-2.0
 
 ```
                                  Apache License
@@ -1492,8 +1483,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ## github.com/containerd/go-runc
 
 * Name: github.com/containerd/go-runc
-* Version: v1.1.0
-* License: [Apache-2.0](https://github.com/containerd/go-runc/blob/v1.1.0/LICENSE)
+* License: Apache-2.0
 
 ```
                                  Apache License
@@ -1704,8 +1694,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ## github.com/containerd/log
 
 * Name: github.com/containerd/log
-* Version: v0.1.0
-* License: [Apache-2.0](https://github.com/containerd/log/blob/v0.1.0/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -1906,8 +1895,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ## github.com/containerd/plugin
 
 * Name: github.com/containerd/plugin
-* Version: v1.0.0
-* License: [Apache-2.0](https://github.com/containerd/plugin/blob/v1.0.0/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -2108,8 +2096,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ## github.com/containerd/ttrpc
 
 * Name: github.com/containerd/ttrpc
-* Version: v1.2.7
-* License: [Apache-2.0](https://github.com/containerd/ttrpc/blob/v1.2.7/LICENSE)
+* License: Apache-2.0
 
 ```
                                  Apache License
@@ -2320,8 +2307,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ## github.com/containerd/typeurl/v2
 
 * Name: github.com/containerd/typeurl/v2
-* Version: v2.2.3
-* License: [Apache-2.0](https://github.com/containerd/typeurl/blob/v2.2.3/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -2522,8 +2508,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ## github.com/fatih/color
 
 * Name: github.com/fatih/color
-* Version: v1.18.0
-* License: [MIT](https://github.com/fatih/color/blob/v1.18.0/LICENSE.md)
+* License: MIT
 
 ```
 The MIT License (MIT)
@@ -2553,8 +2538,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ## github.com/gogo/protobuf/proto
 
 * Name: github.com/gogo/protobuf/proto
-* Version: v1.3.2
-* License: [BSD-3-Clause](https://github.com/gogo/protobuf/blob/v1.3.2/LICENSE)
+* License: BSD-3-Clause
 
 ```
 Copyright (c) 2013, The GoGo Authors. All rights reserved.
@@ -2599,8 +2583,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## github.com/google/go-cmp/cmp
 
 * Name: github.com/google/go-cmp/cmp
-* Version: v0.7.0
-* License: [BSD-3-Clause](https://github.com/google/go-cmp/blob/v0.7.0/LICENSE)
+* License: BSD-3-Clause
 
 ```
 Copyright (c) 2017 The Go Authors. All rights reserved.
@@ -2637,8 +2620,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## github.com/mattn/go-colorable
 
 * Name: github.com/mattn/go-colorable
-* Version: v0.1.14
-* License: [MIT](https://github.com/mattn/go-colorable/blob/v0.1.14/LICENSE)
+* License: MIT
 
 ```
 The MIT License (MIT)
@@ -2669,8 +2651,7 @@ SOFTWARE.
 ## github.com/mattn/go-isatty
 
 * Name: github.com/mattn/go-isatty
-* Version: v0.0.20
-* License: [MIT](https://github.com/mattn/go-isatty/blob/v0.0.20/LICENSE)
+* License: MIT
 
 ```
 Copyright (c) Yasuhiro MATSUMOTO <mattn.jp@gmail.com>
@@ -2689,8 +2670,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## github.com/mattn/go-runewidth
 
 * Name: github.com/mattn/go-runewidth
-* Version: v0.0.16
-* License: [MIT](https://github.com/mattn/go-runewidth/blob/v0.0.16/LICENSE)
+* License: MIT
 
 ```
 The MIT License (MIT)
@@ -2721,8 +2701,7 @@ SOFTWARE.
 ## github.com/mdlayher/vsock
 
 * Name: github.com/mdlayher/vsock
-* Version: v1.2.1
-* License: [MIT](https://github.com/mdlayher/vsock/blob/v1.2.1/LICENSE.md)
+* License: MIT
 
 ```
 # MIT License
@@ -2741,8 +2720,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## github.com/moby/sys/mount
 
 * Name: github.com/moby/sys/mount
-* Version: v0.3.4
-* License: [Apache-2.0](https://github.com/moby/sys/blob/mount/v0.3.4/mount/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -2954,8 +2932,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## github.com/moby/sys/mountinfo
 
 * Name: github.com/moby/sys/mountinfo
-* Version: v0.7.2
-* License: [Apache-2.0](https://github.com/moby/sys/blob/mountinfo/v0.7.2/mountinfo/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -3167,8 +3144,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## github.com/opencontainers/go-digest
 
 * Name: github.com/opencontainers/go-digest
-* Version: v1.0.0
-* License: [Apache-2.0](https://github.com/opencontainers/go-digest/blob/v1.0.0/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -3370,8 +3346,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## github.com/opencontainers/image-spec/specs-go
 
 * Name: github.com/opencontainers/image-spec/specs-go
-* Version: v1.1.1
-* License: [Apache-2.0](https://github.com/opencontainers/image-spec/blob/v1.1.1/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -3572,8 +3547,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## github.com/opencontainers/runtime-spec/specs-go
 
 * Name: github.com/opencontainers/runtime-spec/specs-go
-* Version: v1.3.0
-* License: [Apache-2.0](https://github.com/opencontainers/runtime-spec/blob/v1.3.0/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -3774,8 +3748,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## github.com/rivo/uniseg
 
 * Name: github.com/rivo/uniseg
-* Version: v0.4.7
-* License: [MIT](https://github.com/rivo/uniseg/blob/v0.4.7/LICENSE.txt)
+* License: MIT
 
 ```
 MIT License
@@ -3806,8 +3779,7 @@ SOFTWARE.
 ## github.com/sirupsen/logrus
 
 * Name: github.com/sirupsen/logrus
-* Version: v1.9.3
-* License: [MIT](https://github.com/sirupsen/logrus/blob/v1.9.3/LICENSE)
+* License: MIT
 
 ```
 The MIT License (MIT)
@@ -3838,8 +3810,7 @@ THE SOFTWARE.
 ## github.com/spf13/cobra
 
 * Name: github.com/spf13/cobra
-* Version: v1.9.1
-* License: [Apache-2.0](https://github.com/spf13/cobra/blob/v1.9.1/LICENSE.txt)
+* License: Apache-2.0
 
 ```
                                 Apache License
@@ -4023,8 +3994,7 @@ THE SOFTWARE.
 ## github.com/spf13/pflag
 
 * Name: github.com/spf13/pflag
-* Version: v1.0.6
-* License: [BSD-3-Clause](https://github.com/spf13/pflag/blob/v1.0.6/LICENSE)
+* License: BSD-3-Clause
 
 ```
 Copyright (c) 2012 Alex Ogier. All rights reserved.
@@ -4062,8 +4032,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## go.sbk.wtf/runj
 
 * Name: go.sbk.wtf/runj
-* Version: Unknown
-* License: [BSD-2-Clause](https://github.com/samuelkarp/runj/blob/HEAD/LICENSE)
+* License: BSD-2-Clause
 
 ```
 Copyright 2021 Samuel Karp.
@@ -4099,8 +4068,7 @@ file for a list of direct dependencies and go.sum for transitive dependencies
 ## golang.org/x/net
 
 * Name: golang.org/x/net
-* Version: v0.55.0
-* License: [BSD-3-Clause](https://cs.opensource.google/go/x/net/+/v0.55.0:LICENSE)
+* License: BSD-3-Clause
 
 ```
 Copyright 2009 The Go Authors.
@@ -4137,8 +4105,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## golang.org/x/sync/errgroup
 
 * Name: golang.org/x/sync/errgroup
-* Version: v0.21.0
-* License: [BSD-3-Clause](https://cs.opensource.google/go/x/sync/+/v0.21.0:LICENSE)
+* License: BSD-3-Clause
 
 ```
 Copyright 2009 The Go Authors.
@@ -4175,8 +4142,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## golang.org/x/sys/unix
 
 * Name: golang.org/x/sys/unix
-* Version: v0.46.0
-* License: [BSD-3-Clause](https://cs.opensource.google/go/x/sys/+/v0.46.0:LICENSE)
+* License: BSD-3-Clause
 
 ```
 Copyright 2009 The Go Authors.
@@ -4213,8 +4179,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## golang.org/x/text
 
 * Name: golang.org/x/text
-* Version: v0.38.0
-* License: [BSD-3-Clause](https://cs.opensource.google/go/x/text/+/v0.38.0:LICENSE)
+* License: BSD-3-Clause
 
 ```
 Copyright 2009 The Go Authors.
@@ -4251,8 +4216,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## google.golang.org/genproto/googleapis/rpc/status
 
 * Name: google.golang.org/genproto/googleapis/rpc/status
-* Version: v0.0.0-20251202230838-ff82c1b0f217
-* License: [Apache-2.0](https://github.com/googleapis/go-genproto/blob/ff82c1b0f217/googleapis/rpc/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -4464,8 +4428,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## google.golang.org/grpc
 
 * Name: google.golang.org/grpc
-* Version: v1.79.3
-* License: [Apache-2.0](https://github.com/grpc/grpc-go/blob/v1.79.3/LICENSE)
+* License: Apache-2.0
 
 ```
 
@@ -4677,8 +4640,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## google.golang.org/protobuf
 
 * Name: google.golang.org/protobuf
-* Version: v1.36.10
-* License: [BSD-3-Clause](https://github.com/protocolbuffers/protobuf-go/blob/v1.36.10/LICENSE)
+* License: BSD-3-Clause
 
 ```
 Copyright (c) 2018 The Go Authors. All rights reserved.

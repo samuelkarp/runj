@@ -13,8 +13,7 @@ determine the libraries included.  This file is also kept up to date.
 ## {{ .Name }}
 
 * Name: {{ .Name }}
-* Version: {{ .Version }}
-* License: [{{ .LicenseName }}]({{ .LicenseURL }})
+* License: {{ .LicenseName }}
 
 ```
 {{ .LicenseText }}
