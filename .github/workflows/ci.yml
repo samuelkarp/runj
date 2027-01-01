@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  freebsd:
+    name: FreeBSD 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LIMA_WORKDIR: /tmp/runj
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: lima-vm/lima-actions/setup@55627e31b78637bf254a8b2a14da8ea7d12564e5 # v1.1.0
+        id: lima
+        with:
+          version: v2.3.2
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/lima
+          key: lima-${{ steps.lima.outputs.version }}-freebsd-15
+
+      - name: Boot FreeBSD
+        run: |
+          sudo apt-get install -y xorriso
+          # FreeBSD updates packages on first boot before SSH is ready.
+          limactl start --plain --name=default --timeout=15m --cpus=2 --memory=4 --disk=60 template:freebsd-15
+          limactl cp -r . "default:$LIMA_WORKDIR"
+
+      - name: Install dependencies
+        run: |
+          lima sudo pkg install -y git-lite go golangci-lint containerd
+          lima go mod download
+          lima go install github.com/google/go-licenses@v1.6.0
+
+      # The default make target can regenerate NOTICE before we compare it.
+      - name: Verify NOTICE
+        run: lima sh -c 'PATH="$HOME/go/bin:$PATH" make verify-notice'
+      - name: Build
+        run: lima make binaries
+      - name: Unit tests
+        run: lima make test
+      - name: Lint
+        run: lima make lint
+
+      - name: Jail integration tests
+        run: |
+          lima sudo make install
+          lima sudo touch /etc/pf.conf
+          lima sudo service pf onestart
+          lima sudo kldload -n nullfs
+          lima make integ-test
+      - name: containerd shim smoke test
+        run: lima sudo sh test/smoke/smoke.sh

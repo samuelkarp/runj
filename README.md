@@ -10,7 +10,7 @@ runj is an experimental, proof-of-concept
 
 ## Status
 
-[![Build Status](https://api.cirrus-ci.com/github/samuelkarp/runj.svg?branch=main)](https://cirrus-ci.com/github/samuelkarp/runj)
+[![CI](https://github.com/samuelkarp/runj/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/samuelkarp/runj/actions/workflows/ci.yml)
 
 runj is in early development and is functional, but has very limited features.
 For a checklist of which parts of the OCI runtime specification are implemented,
