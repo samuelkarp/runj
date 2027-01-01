@@ -1,6 +1,6 @@
 #!/bin/sh
 # Smoke test for the runj containerd shim.  Drives the shim through the full
-# container lifecycle (create, start, exec, kill, delete) with ctr against a
+# container lifecycle (create, start, wait, exec, kill, delete) with ctr against a
 # running containerd daemon.  It is the per-step gate for the containerd
 # migration; see docs/containerd-shim-migration.md.
 #
@@ -37,6 +37,14 @@ fi
 ctr images ls -q | grep -q "$IMAGE" || ctr image pull "$IMAGE" || fail "image pull"
 
 cleanup  # clear leftovers from an earlier run before starting
+
+echo "== wait for container exit =="
+# If the shim fails to reap the container process, ctr waits indefinitely.
+status=0
+timeout -k 5s 30s ctr run --rm --runtime "$RUNTIME" "$IMAGE" "$ID" /bin/sh -c 'exit 42' \
+	|| status=$?
+[ "$status" -ne 124 ] || fail "ctr run timed out waiting for container exit"
+[ "$status" -eq 42 ] || fail "ctr run returned $status, expected 42"
 
 echo "== create + start =="
 ctr run -d --runtime "$RUNTIME" "$IMAGE" "$ID" /bin/sh -c 'sleep 1000' \
