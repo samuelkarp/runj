@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/go-faker/faker/v4"
+	"github.com/go-faker/faker/v4/pkg/options"
 	runtimespec "github.com/opencontainers/runtime-spec/specs-go"
 	"gotest.tools/v3/assert"
 
@@ -15,7 +16,7 @@ import (
 func TestMergeEmpty(t *testing.T) {
 	spec := &runtimespec.Spec{}
 	freebsd := &runjspec.FreeBSD{}
-	err := faker.FakeData(freebsd)
+	err := faker.FakeData(freebsd, options.WithRandomMapAndSliceMinSize(1))
 	assert.NilError(t, err)
 
 	merge(spec, freebsd)
