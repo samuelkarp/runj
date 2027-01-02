@@ -202,7 +202,8 @@ func execExec(ctx context.Context, id, processJSONFilename string, stdin io.Read
 		args = append(args, "--console-socket", socket.Path())
 	}
 
-	cmd := exec.CommandContext(ctx, "runj", args...)
+	// The exec process must outlive the Start RPC and its context.
+	cmd := exec.Command("runj", args...)
 	cmd.Stdin = stdin
 	cmd.Stdout = stdout
 	cmd.Stderr = stderr

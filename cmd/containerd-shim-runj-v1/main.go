@@ -8,5 +8,5 @@ import (
 )
 
 func main() {
-	shim.Run(context.Background(), containerd.NewManager("wtf.sbk.runj.v1"))
+	shim.RunShim(context.Background(), containerd.NewManager("wtf.sbk.runj.v1"))
 }

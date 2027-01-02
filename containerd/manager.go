@@ -9,6 +9,7 @@ import (
 	"syscall"
 	"time"
 
+	bootapi "github.com/containerd/containerd/api/runtime/bootstrap/v1"
 	"github.com/containerd/containerd/api/types"
 	"github.com/containerd/containerd/v2/pkg/namespaces"
 	"github.com/containerd/containerd/v2/pkg/shim"
@@ -16,10 +17,10 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-// NewManager returns a shim.Manager for the runj shim.  The manager forks the
+// NewManager returns the runj shim.  The manager forks the
 // shim process and handles fallback cleanup; the task API is served by the
 // plugin-registered service (see NewTaskService).
-func NewManager(name string) shim.Manager {
+func NewManager(name string) shim.Shim {
 	return manager{name: name}
 }
 
@@ -31,46 +32,43 @@ func (m manager) Name() string {
 	return m.name
 }
 
-// Start forks a new shim process for the container and returns the bootstrap
-// parameters, including the address at which the shim can be reached. This
-// decoupled logic allows the shim logic itself to decide how many shims are in
-// use: one per container, one per machine, one per group of containers, or
-// some other decision. When this function returns, the current process exits.
-// If there is no existing shim with an address to use, this function must fork
-// a new shim process before returning.
-func (m manager) Start(ctx context.Context, id string, opts shim.StartOpts) (_ shim.BootstrapParams, retErr error) {
-	params := shim.BootstrapParams{
-		Version:  3,
-		Protocol: "ttrpc",
-	}
-	cmd, err := newReexec(ctx, id, opts.Address)
+// Start returns the bootstrap result that tells containerd how to connect
+// to the shim. Each runtime decides whether to start a shim per container
+// or share one across a group of containers or an entire machine.
+//
+// The current process exits when Start returns. If no existing shim can
+// serve the container, Start must fork a new one before returning its
+// socket address. runj forks a separate shim for each container.
+func (m manager) Start(ctx context.Context, opts *bootapi.BootstrapParams) (_ *bootapi.BootstrapResult, retErr error) {
+	id := opts.InstanceID
+	cmd, err := newReexec(ctx, id, opts.ContainerdGrpcAddress)
 	if err != nil {
-		return params, err
+		return nil, err
 	}
-	address, err := shim.SocketAddress(ctx, opts.Address, id, false)
+	address, err := shim.SocketAddress(ctx, opts.ContainerdGrpcAddress, id, false)
 	if err != nil {
-		return params, err
+		return nil, err
 	}
 	socket, err := shim.NewSocket(address)
 	if err != nil {
 		if !shim.SocketEaddrinuse(err) {
-			return params, err
+			return nil, err
 		}
 		if err := shim.RemoveSocket(address); err != nil {
-			return params, fmt.Errorf("remove already used socket: %w", err)
+			return nil, fmt.Errorf("remove already used socket: %w", err)
 		}
 		if socket, err = shim.NewSocket(address); err != nil {
-			return params, err
+			return nil, err
 		}
 	}
 	f, err := socket.File()
 	if err != nil {
-		return params, err
+		return nil, err
 	}
 	cmd.ExtraFiles = append(cmd.ExtraFiles, f)
 
 	if err := cmd.Start(); err != nil {
-		return params, err
+		return nil, err
 	}
 	defer func() {
 		if retErr != nil {
@@ -81,11 +79,14 @@ func (m manager) Start(ctx context.Context, id string, opts shim.StartOpts) (_ s
 	// make sure to wait after start
 	go cmd.Wait()
 	if err := shim.WritePidFile("shim.pid", cmd.Process.Pid); err != nil {
-		return params, err
+		return nil, err
 	}
 
-	params.Address = address
-	return params, nil
+	return &bootapi.BootstrapResult{
+		Version:  3,
+		Protocol: "ttrpc",
+		Address:  address,
+	}, nil
 }
 
 // Stop is the fallback cleanup invoked via the `delete` binary call when
